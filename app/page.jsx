@@ -67,6 +67,10 @@ const projects = [
     category: "08 / Education & UI/UX",
     image: "/Images/se%20one%20case%20study.webp",
     alt: "SE ONE English-learning case study showing responsive mobile and desktop screens, personalized learning plans, speaking practice, and course discovery",
+    caseStudyParts: [
+      { src: "/Images/se-one-part-1.jpg", width: 1504, height: 3173 },
+      { src: "/Images/se-one-part-2.jpg", width: 1504, height: 3173 },
+    ],
     description:
       "A responsive English-learning experience with personalized study plans, speaking practice, interactive lessons, course discovery, and progress tracking for learners at different levels.",
   },
@@ -75,19 +79,44 @@ const projects = [
     category: "09 / Music & entertainment",
     image: "/Images/dimond.webp",
     alt: "Sepanta Ahriman metal band website with red-and-black visuals, concert events, biography, music videos, tickets, and contact sections",
+    caseStudyParts: [
+      { src: "/Images/ahriman-part-1.jpg", width: 2048, height: 4360 },
+      { src: "/Images/ahriman-part-2.jpg", width: 2048, height: 4360 },
+    ],
     description:
       "A dark, high-impact website for an Afghan metal band, bringing its visual identity, concert listings, biography, videos, and ticket information together.",
   },
   {
     title: "Aram",
     category: "10 / Healthcare & web design",
-    image: "/Images/aram-catalog-preview.png",
-    alt: "Aram Persian-language online counseling and appointment booking website",
-    secondaryImage: "/Images/aram-catalog-en-preview.jpg",
-    secondaryAlt: "Aram English-language online counseling and appointment booking website",
+    image: "/Images/aram-cover.jpg",
+    alt: "Aram online counseling website design",
     link: "https://aramdemo.netlify.app/",
+    pageLink: "/pages/en.html",
+    pageLinkLabel: "View English page",
     description:
-      "A bilingual online-counseling platform that brings therapist discovery, appointment booking, and client tools together.",
+      "A bilingual online-counseling platform for therapist discovery, appointment booking, and client tools.",
+  },
+  {
+    title: "Rhythm Casa",
+    category: "11 / E-commerce & hospitality",
+    image: "/Images/rhythm-casa-case-study.jpg",
+    alt: "Rhythm Casa Persian home and lifestyle store case study",
+    caseStudyParts: [
+      { src: "/Images/rhythm-casa-part-1.jpg", width: 1504, height: 5076 },
+      { src: "/Images/rhythm-casa-part-2.jpg", width: 1504, height: 5076 },
+    ],
+    pageLink: "/pages/rhythm-casa-home.html",
+    video: "/videos/rhythm-casa.mp4",
+    description:
+      "A Persian home and lifestyle storefront built around considered details, timeless taste, and a warm shopping experience.",
+  },
+  {
+    title: "Tipax Redesign",
+    category: "12 / Delivery & logistics",
+    video: "/videos/tipax-redesign.mp4",
+    description:
+      "A motion-led redesign concept for Tipax, rethinking the delivery experience with clearer, more confident digital interactions.",
   },
 ];
 
@@ -150,13 +179,25 @@ function ProjectCard({ project, priority = false }) {
   return (
     <article className={styles.projectCard}>
       <div className={styles.projectImage}>
-        <Image
-          src={project.image}
-          alt={project.alt}
-          fill
-          priority={priority}
-          sizes="(max-width: 700px) 78vw, (max-width: 1100px) 42vw, 32vw"
-        />
+        {project.video ? (
+          <video
+            controls
+            muted
+            playsInline
+            preload="metadata"
+            aria-label={`${project.title} project video`}
+          >
+            <source src={project.video} type="video/mp4" />
+          </video>
+        ) : (
+          <Image
+            src={project.image}
+            alt={project.alt}
+            fill
+            priority={priority}
+            sizes="(max-width: 700px) 78vw, (max-width: 1100px) 42vw, 32vw"
+          />
+        )}
         <span className={styles.projectArrow} aria-hidden="true">
           ↗
         </span>
@@ -1030,7 +1071,9 @@ export default function Page() {
             <div className={styles.bridgeTrack}>
               {projects.map((project) => (
                 <div className={styles.bridgeTile} key={project.title}>
-                  <Image src={project.image} alt="" fill sizes="240px" />
+                  {project.image && (
+                    <Image src={project.image} alt="" fill sizes="240px" />
+                  )}
                   <span>{project.title}</span>
                 </div>
               ))}
@@ -1040,7 +1083,9 @@ export default function Page() {
                   key={`bridge-repeat-${project.title}`}
                   aria-hidden="true"
                 >
-                  <Image src={project.image} alt="" fill sizes="240px" />
+                  {project.image && (
+                    <Image src={project.image} alt="" fill sizes="240px" />
+                  )}
                   <span>{project.title}</span>
                 </div>
               ))}
@@ -1079,9 +1124,32 @@ export default function Page() {
               key={`case-${project.title}`}
             >
               <div
-                className={`${styles.projectVisual} ${project.secondaryImage ? styles.projectVisualPair : ""}`}
+                className={`${styles.projectVisual} ${project.caseStudyParts ? styles.projectVisualLong : project.secondaryImage ? styles.projectVisualPair : ""}`}
               >
-                {project.secondaryImage ? (
+                {project.caseStudyParts ? (
+                  <div className={styles.caseStudyParts}>
+                    {project.caseStudyParts.map((part, partIndex) => (
+                      <figure key={part.src}>
+                        <Image
+                          src={part.src}
+                          alt={`${project.alt}, part ${partIndex + 1} of ${project.caseStudyParts.length}`}
+                          width={part.width}
+                          height={part.height}
+                          sizes="(max-width: 800px) 90vw, 26vw"
+                        />
+                        <figcaption>
+                          Part {partIndex + 1} of {project.caseStudyParts.length}
+                        </figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                ) : project.video && !project.image ? (
+                  <video controls playsInline preload="metadata" aria-label={`${project.title} project video`}>
+                    <source src={project.video} type="video/mp4" />
+                    Your browser does not support this video.{" "}
+                    <a href={project.video}>Open it directly.</a>
+                  </video>
+                ) : project.secondaryImage ? (
                   <>
                     <div>
                       <Image
@@ -1100,14 +1168,14 @@ export default function Page() {
                       />
                     </div>
                   </>
-                ) : (
+                ) : project.image ? (
                   <Image
                     src={project.image}
                     alt={project.alt}
                     fill
                     sizes="(max-width: 800px) 92vw, 50vw"
                   />
-                )}
+                ) : null}
               </div>
               <div className={styles.caseCopy}>
                 <p className={styles.eyebrow}>{project.category}</p>
@@ -1122,6 +1190,30 @@ export default function Page() {
                   >
                     Visit live website <span aria-hidden="true">↗</span>
                   </a>
+                )}
+                {project.pageLink && (
+                  <a
+                    className={styles.contactLink}
+                    href={project.pageLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {project.pageLinkLabel || "View project page"}{" "}
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                )}
+                {project.video && project.image && (
+                  <video
+                    className={styles.caseVideo}
+                    controls
+                    playsInline
+                    preload="metadata"
+                    aria-label={`${project.title} project video`}
+                  >
+                    <source src={project.video} type="video/mp4" />
+                    Your browser does not support this video.{" "}
+                    <a href={project.video}>Open it directly.</a>
+                  </video>
                 )}
               </div>
             </article>
