@@ -1124,21 +1124,9 @@ export default function Page() {
               key={`case-${project.title}`}
             >
               <div
-                className={`${styles.projectVisual} ${project.embedUrl ? styles.projectVisualEmbed : project.caseStudyParts ? styles.projectVisualLong : project.secondaryImage ? styles.projectVisualPair : ""}`}
+                className={`${styles.projectVisual} ${project.caseStudyParts ? styles.projectVisualLong : project.secondaryImage ? styles.projectVisualPair : ""}`}
               >
-                {project.embedUrl ? (
-                  <iframe
-                    className={styles.projectEmbed}
-                    src={project.embedUrl}
-                    title={`${project.title} Behance project`}
-                    width="404"
-                    height="316"
-                    allow="clipboard-write"
-                    allowFullScreen
-                    loading="lazy"
-                    referrerPolicy="strict-origin-when-cross-origin"
-                  />
-                ) : project.caseStudyParts ? (
+                {project.caseStudyParts ? (
                   <div className={styles.caseStudyParts}>
                     {project.caseStudyParts.map((part, partIndex) => (
                       <figure key={part.src}>
@@ -1213,6 +1201,19 @@ export default function Page() {
                     {project.pageLinkLabel || "View project page"}{" "}
                     <span aria-hidden="true">↗</span>
                   </a>
+                )}
+                {project.embedUrl && (
+                  <iframe
+                    className={styles.projectEmbed}
+                    src={project.embedUrl}
+                    title={`${project.title} Behance project`}
+                    width="404"
+                    height="316"
+                    allow="clipboard-write"
+                    allowFullScreen
+                    loading="lazy"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                  />
                 )}
                 {project.video && project.image && (
                   <video
