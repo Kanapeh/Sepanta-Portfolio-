@@ -8,9 +8,14 @@ const projects = [
   {
     title: "SE ONE Language Academy",
     category: "01 / Education & UI/UX",
-    image: "/Images/se%20one%20case%20study.webp",
-    alt: "SE ONE English-learning case study showing responsive mobile and desktop screens, personalized learning plans, speaking practice, and course discovery",
-    embedUrl: "https://www.behance.net/embed/project/259538977?ilo0=1",
+    image: "/Images/se-one-behance-cover.jpg",
+    alt: "New Behance cover for the SE ONE Language Academy case study",
+    caseStudyImage: {
+      src: "/Images/se-one-behance-project.jpg",
+      width: 1000,
+      height: 8260,
+      alt: "Full SE ONE Language Academy case study, including website and mobile learning experience designs",
+    },
     pageLink:
       "https://www.behance.net/gallery/259538977/Se-One-Language-Academy-Case-Study",
     pageLinkLabel: "View on Behance",
@@ -1120,64 +1125,66 @@ export default function Page() {
           </svg>
           {projects.map((project, index) => (
             <article
-              className={`${styles.caseProject} ${index % 2 ? styles.caseFlip : ""}`}
+              className={`${styles.caseProject} ${project.caseStudyImage ? styles.caseProjectFeatured : index % 2 ? styles.caseFlip : ""}`}
               key={`case-${project.title}`}
             >
-              <div
-                className={`${styles.projectVisual} ${project.caseStudyParts ? styles.projectVisualLong : project.secondaryImage ? styles.projectVisualPair : ""}`}
-              >
-                {project.caseStudyParts ? (
-                  <div className={styles.caseStudyParts}>
-                    {project.caseStudyParts.map((part, partIndex) => (
-                      <figure key={part.src}>
+              {!project.caseStudyImage && (
+                <div
+                  className={`${styles.projectVisual} ${project.caseStudyParts ? styles.projectVisualLong : project.secondaryImage ? styles.projectVisualPair : ""}`}
+                >
+                  {project.caseStudyParts ? (
+                    <div className={styles.caseStudyParts}>
+                      {project.caseStudyParts.map((part, partIndex) => (
+                        <figure key={part.src}>
+                          <Image
+                            src={part.src}
+                            alt={`${project.alt}, part ${partIndex + 1} of ${project.caseStudyParts.length}`}
+                            width={part.width}
+                            height={part.height}
+                            sizes="(max-width: 800px) 90vw, 26vw"
+                          />
+                          <figcaption>
+                            Part {partIndex + 1} of {project.caseStudyParts.length}
+                          </figcaption>
+                        </figure>
+                      ))}
+                    </div>
+                  ) : project.video && !project.image ? (
+                    <video controls playsInline preload="metadata" aria-label={`${project.title} project video`}>
+                      <source src={project.video} type="video/mp4" />
+                      Your browser does not support this video.{" "}
+                      <a href={project.video}>Open it directly.</a>
+                    </video>
+                  ) : project.secondaryImage ? (
+                    <>
+                      <div>
                         <Image
-                          src={part.src}
-                          alt={`${project.alt}, part ${partIndex + 1} of ${project.caseStudyParts.length}`}
-                          width={part.width}
-                          height={part.height}
-                          sizes="(max-width: 800px) 90vw, 26vw"
+                          src={project.image}
+                          alt={project.alt}
+                          fill
+                          sizes="(max-width: 800px) 46vw, 25vw"
                         />
-                        <figcaption>
-                          Part {partIndex + 1} of {project.caseStudyParts.length}
-                        </figcaption>
-                      </figure>
-                    ))}
-                  </div>
-                ) : project.video && !project.image ? (
-                  <video controls playsInline preload="metadata" aria-label={`${project.title} project video`}>
-                    <source src={project.video} type="video/mp4" />
-                    Your browser does not support this video.{" "}
-                    <a href={project.video}>Open it directly.</a>
-                  </video>
-                ) : project.secondaryImage ? (
-                  <>
-                    <div>
-                      <Image
-                        src={project.image}
-                        alt={project.alt}
-                        fill
-                        sizes="(max-width: 800px) 46vw, 25vw"
-                      />
-                    </div>
-                    <div>
-                      <Image
-                        src={project.secondaryImage}
-                        alt={project.secondaryAlt}
-                        fill
-                        sizes="(max-width: 800px) 46vw, 25vw"
-                      />
-                    </div>
-                  </>
-                ) : project.image ? (
-                  <Image
-                    src={project.image}
-                    alt={project.alt}
-                    fill
-                    sizes="(max-width: 800px) 92vw, 50vw"
-                  />
-                ) : null}
-              </div>
-              <div className={styles.caseCopy}>
+                      </div>
+                      <div>
+                        <Image
+                          src={project.secondaryImage}
+                          alt={project.secondaryAlt}
+                          fill
+                          sizes="(max-width: 800px) 46vw, 25vw"
+                        />
+                      </div>
+                    </>
+                  ) : project.image ? (
+                    <Image
+                      src={project.image}
+                      alt={project.alt}
+                      fill
+                      sizes="(max-width: 800px) 92vw, 50vw"
+                    />
+                  ) : null}
+                </div>
+              )}
+              <div className={`${styles.caseCopy} ${project.caseStudyImage ? styles.caseCopyFeatured : ""}`}>
                 <p className={styles.eyebrow}>{project.category}</p>
                 <h3>{project.title}</h3>
                 <p>{project.description}</p>
@@ -1202,18 +1209,16 @@ export default function Page() {
                     <span aria-hidden="true">↗</span>
                   </a>
                 )}
-                {project.embedUrl && (
-                  <iframe
-                    className={styles.projectEmbed}
-                    src={project.embedUrl}
-                    title={`${project.title} Behance project`}
-                    width="404"
-                    height="316"
-                    allow="clipboard-write"
-                    allowFullScreen
-                    loading="lazy"
-                    referrerPolicy="strict-origin-when-cross-origin"
-                  />
+                {project.caseStudyImage && (
+                  <div className={styles.projectCaseStudyImage}>
+                    <Image
+                      src={project.caseStudyImage.src}
+                      alt={project.caseStudyImage.alt}
+                      width={project.caseStudyImage.width}
+                      height={project.caseStudyImage.height}
+                      sizes="(max-width: 1000px) 90vw, 1000px"
+                    />
+                  </div>
                 )}
                 {project.video && project.image && (
                   <video

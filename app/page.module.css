@@ -1306,6 +1306,10 @@
   gap: clamp(24px, 6vw, 100px);
   padding: 5vh 0;
 }
+.caseProjectFeatured {
+  min-height: auto;
+  grid-template-columns: minmax(0, 1fr);
+}
 .caseFlip {
   grid-template-columns: 0.95fr 1.05fr;
 }
@@ -1329,15 +1333,6 @@
     opacity 800ms ease,
     filter 700ms ease;
   will-change: transform, opacity;
-}
-.projectEmbed {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 404 / 316;
-  border: 0;
-  border-radius: 12px;
-  margin-top: 18px;
 }
 .projectVisualLong {
   height: auto;
@@ -1405,6 +1400,28 @@
 }
 .caseCopy {
   max-width: 390px;
+}
+.caseCopyFeatured {
+  width: 100%;
+  max-width: none;
+}
+.caseCopyFeatured > p:not(.eyebrow) {
+  max-width: 560px;
+  color: var(--muted);
+}
+.projectCaseStudyImage {
+  width: min(100%, 1000px);
+  margin-top: 28px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #e9e5dd;
+}
+.projectCaseStudyImage img {
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: 0;
+  object-fit: contain;
 }
 .caseCopy h3 {
   margin: 12px 0 14px;
