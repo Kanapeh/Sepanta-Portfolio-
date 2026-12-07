@@ -6,8 +6,23 @@ import styles from "./page.module.css";
 
 const projects = [
   {
+    title: "SE ONE",
+    category: "01 / Education & UI/UX",
+    image: "/Images/se%20one%20case%20study.webp",
+    alt: "SE ONE English-learning case study showing responsive mobile and desktop screens, personalized learning plans, speaking practice, and course discovery",
+    caseStudyParts: [
+      { src: "/Images/se-one-part-1.jpg", width: 1504, height: 3173 },
+      { src: "/Images/se-one-part-2.jpg", width: 1504, height: 3173 },
+    ],
+    pageLink:
+      "https://www.behance.net/gallery/259538977/Se-One-Language-Academy-Case-Study",
+    pageLinkLabel: "View on Behance",
+    description:
+      "A responsive English-learning experience with personalized study plans, speaking practice, interactive lessons, course discovery, and progress tracking for learners at different levels.",
+  },
+  {
     title: "Iran Visa Services",
-    category: "01 / Website design",
+    category: "02 / Website design",
     image: "/Images/safar.png",
     alt: "Iran Visa website design",
     description:
@@ -15,7 +30,7 @@ const projects = [
   },
   {
     title: "Sepi Food",
-    category: "02 / Food & hospitality",
+    category: "03 / Food & hospitality",
     image: "/Images/Sepi%20doof.png",
     alt: "Sepi Food website design",
     description:
@@ -23,7 +38,7 @@ const projects = [
   },
   {
     title: "Fine Dining App",
-    category: "03 / Food & hospitality app",
+    category: "04 / Food & hospitality app",
     image:
       "/Images/Fine%20Dining%20App%20Mockup%20with%20Fresh%20Ingredients.png",
     alt: "Fine-dining app displayed on a phone, with a gold interface, featured grilled steak, ingredient details, and food photography",
@@ -32,7 +47,7 @@ const projects = [
   },
   {
     title: "Aryana",
-    category: "04 / E-commerce",
+    category: "05 / E-commerce",
     image: "/Images/Cover.png",
     alt: "Aryana fashion website design",
     description:
@@ -40,7 +55,7 @@ const projects = [
   },
   {
     title: "Elena",
-    category: "05 / Photography website",
+    category: "06 / Photography website",
     image: "/Images/Cover%202.png",
     alt: "Elena photography website design",
     description:
@@ -48,7 +63,7 @@ const projects = [
   },
   {
     title: "Avazana",
-    category: "06 / Visual identity",
+    category: "07 / Visual identity",
     image: "/Images/Avazana%20logo.png",
     alt: "Avazana logo",
     description:
@@ -56,23 +71,11 @@ const projects = [
   },
   {
     title: "Skyle Beauty",
-    category: "07 / E-commerce",
+    category: "08 / E-commerce",
     image: "/Images/Beauty.webp",
     alt: "Skyle Beauty product page",
     description:
       "A considered product experience balancing beauty imagery with straightforward shopping.",
-  },
-  {
-    title: "SE ONE",
-    category: "08 / Education & UI/UX",
-    image: "/Images/se%20one%20case%20study.webp",
-    alt: "SE ONE English-learning case study showing responsive mobile and desktop screens, personalized learning plans, speaking practice, and course discovery",
-    caseStudyParts: [
-      { src: "/Images/se-one-part-1.jpg", width: 1504, height: 3173 },
-      { src: "/Images/se-one-part-2.jpg", width: 1504, height: 3173 },
-    ],
-    description:
-      "A responsive English-learning experience with personalized study plans, speaking practice, interactive lessons, course discovery, and progress tracking for learners at different levels.",
   },
   {
     title: "Sepanta Ahriman",
