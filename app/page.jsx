@@ -6,14 +6,11 @@ import styles from "./page.module.css";
 
 const projects = [
   {
-    title: "SE ONE",
+    title: "SE ONE Language Academy",
     category: "01 / Education & UI/UX",
     image: "/Images/se%20one%20case%20study.webp",
     alt: "SE ONE English-learning case study showing responsive mobile and desktop screens, personalized learning plans, speaking practice, and course discovery",
-    caseStudyParts: [
-      { src: "/Images/se-one-part-1.jpg", width: 1504, height: 3173 },
-      { src: "/Images/se-one-part-2.jpg", width: 1504, height: 3173 },
-    ],
+    embedUrl: "https://www.behance.net/embed/project/259538977?ilo0=1",
     pageLink:
       "https://www.behance.net/gallery/259538977/Se-One-Language-Academy-Case-Study",
     pageLinkLabel: "View on Behance",
@@ -1127,9 +1124,21 @@ export default function Page() {
               key={`case-${project.title}`}
             >
               <div
-                className={`${styles.projectVisual} ${project.caseStudyParts ? styles.projectVisualLong : project.secondaryImage ? styles.projectVisualPair : ""}`}
+                className={`${styles.projectVisual} ${project.embedUrl ? styles.projectVisualEmbed : project.caseStudyParts ? styles.projectVisualLong : project.secondaryImage ? styles.projectVisualPair : ""}`}
               >
-                {project.caseStudyParts ? (
+                {project.embedUrl ? (
+                  <iframe
+                    className={styles.projectEmbed}
+                    src={project.embedUrl}
+                    title={`${project.title} Behance project`}
+                    width="404"
+                    height="316"
+                    allow="clipboard-write"
+                    allowFullScreen
+                    loading="lazy"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                  />
+                ) : project.caseStudyParts ? (
                   <div className={styles.caseStudyParts}>
                     {project.caseStudyParts.map((part, partIndex) => (
                       <figure key={part.src}>
