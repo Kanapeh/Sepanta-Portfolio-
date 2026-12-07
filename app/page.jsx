@@ -23,8 +23,17 @@ const projects = [
       "A responsive English-learning experience with personalized study plans, speaking practice, interactive lessons, course discovery, and progress tracking for learners at different levels.",
   },
   {
+    title: "Local Happinez",
+    category: "02 / Community platform & sustainability",
+    image: "/Images/local-happinez-cover.jpg",
+    alt: "Local Happinez Connect. Act. Impact. campaign cover showing a community member planting mangroves",
+    link: "https://localhappinez.com/",
+    description:
+      "A community-centered platform connecting local sustainable initiatives with people ready to contribute their skills, expertise, and time.",
+  },
+  {
     title: "Iran Visa Services",
-    category: "02 / Website design",
+    category: "03 / Website design",
     image: "/Images/safar.png",
     alt: "Iran Visa website design",
     description:
@@ -32,7 +41,7 @@ const projects = [
   },
   {
     title: "Sepi Food",
-    category: "03 / Food & hospitality",
+    category: "04 / Food & hospitality",
     image: "/Images/Sepi%20doof.png",
     alt: "Sepi Food website design",
     description:
@@ -40,7 +49,7 @@ const projects = [
   },
   {
     title: "Fine Dining App",
-    category: "04 / Food & hospitality app",
+    category: "05 / Food & hospitality app",
     image:
       "/Images/Fine%20Dining%20App%20Mockup%20with%20Fresh%20Ingredients.png",
     alt: "Fine-dining app displayed on a phone, with a gold interface, featured grilled steak, ingredient details, and food photography",
@@ -49,7 +58,7 @@ const projects = [
   },
   {
     title: "Aryana",
-    category: "05 / E-commerce",
+    category: "06 / E-commerce",
     image: "/Images/Cover.png",
     alt: "Aryana fashion website design",
     description:
@@ -57,7 +66,7 @@ const projects = [
   },
   {
     title: "Elena",
-    category: "06 / Photography website",
+    category: "07 / Photography website",
     image: "/Images/Cover%202.png",
     alt: "Elena photography website design",
     description:
@@ -65,7 +74,7 @@ const projects = [
   },
   {
     title: "Avazana",
-    category: "07 / Visual identity",
+    category: "08 / Visual identity",
     image: "/Images/Avazana%20logo.png",
     alt: "Avazana logo",
     description:
@@ -73,7 +82,7 @@ const projects = [
   },
   {
     title: "Skyle Beauty",
-    category: "08 / E-commerce",
+    category: "09 / E-commerce",
     image: "/Images/Beauty.webp",
     alt: "Skyle Beauty product page",
     description:
@@ -81,7 +90,7 @@ const projects = [
   },
   {
     title: "Sepanta Ahriman",
-    category: "09 / Music & entertainment",
+    category: "10 / Music & entertainment",
     image: "/Images/dimond.webp",
     alt: "Sepanta Ahriman metal band website with red-and-black visuals, concert events, biography, music videos, tickets, and contact sections",
     caseStudyParts: [
@@ -93,7 +102,7 @@ const projects = [
   },
   {
     title: "Aram",
-    category: "10 / Healthcare & web design",
+    category: "11 / Healthcare & web design",
     image: "/Images/aram-cover.jpg",
     alt: "Aram online counseling website design",
     link: "https://aramdemo.netlify.app/",
@@ -104,7 +113,7 @@ const projects = [
   },
   {
     title: "Rhythm Casa",
-    category: "11 / E-commerce & hospitality",
+    category: "12 / E-commerce & hospitality",
     image: "/Images/rhythm-casa-case-study.jpg",
     alt: "Rhythm Casa Persian home and lifestyle store case study",
     caseStudyParts: [
@@ -118,7 +127,7 @@ const projects = [
   },
   {
     title: "Tipax Redesign",
-    category: "12 / Delivery & logistics",
+    category: "13 / Delivery & logistics",
     video: "/videos/tipax-redesign.mp4",
     description:
       "A motion-led redesign concept for Tipax, rethinking the delivery experience with clearer, more confident digital interactions.",
